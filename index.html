@@ -1,14 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Единственное место, где живёт номер версии. Футер подставляет его сам. -->
+    <meta name="app-version" content="1.0.0">
+    <title>Snake</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<div class="app">
+    <header class="hud">
+        <div class="brand">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <h1 class="brand__name">Snake</h1>
+            <span class="brand__version" id="version"></span>
+        </div>
+        <dl class="stats">
+            <div class="stat">
+                <dt>Счёт</dt>
+                <dd id="score">0</dd>
+            </div>
+            <div class="stat stat--best">
+                <dt>Рекорд</dt>
+                <dd id="best">0</dd>
+            </div>
+        </dl>
+    </header>
 
-<canvas id="game" width="608px" height="608px"></canvas>
+    <div class="board">
+        <canvas id="game" width="608" height="608" role="img" aria-label="Игровое поле"></canvas>
+
+        <div class="overlay" id="overlay" aria-live="polite">
+            <div class="panel">
+                <p class="panel__kicker" id="overlay-kicker">Готовы?</p>
+                <h2 class="panel__title" id="overlay-title">Snake</h2>
+                <p class="panel__score" id="overlay-score" hidden></p>
+                <button class="btn" id="action" type="button">Играть</button>
+                <p class="panel__hint" id="overlay-hint">Стрелки или WASD — движение</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="legend">
+        <span class="legend__item"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> движение</span>
+        <span class="legend__item"><kbd>Space</kbd> пауза</span>
+        <span class="legend__item legend__item--touch">Свайп по полю — движение</span>
+    </footer>
+</div>
+
 <script src="js/script.js"></script>
 </body>
 </html>
